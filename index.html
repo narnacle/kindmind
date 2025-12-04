@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KindMind - What's on your mind today?</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💭</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <i class="fas fa-brain header-icon"></i>
+                <div class="header-text">
+                    <h1>KindMind</h1>
+                    <p class="subtitle">One thought per day</p>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="today-date" id="todayDate"></div>
+            
+            <div class="thought-box">
+                <div class="input-section">
+                    <label for="thoughtInput">What's on your mind today?</label>
+                    <textarea 
+                        id="thoughtInput" 
+                        placeholder="Write your thought here... keep it simple, honest, and kind to yourself."
+                        maxlength="280"></textarea>
+                    <div class="counter">
+                        <span id="charCount">0</span>/280
+                    </div>
+                    
+                    <div class="mood-section">
+                        <label>How are you feeling today?</label>
+                        <div class="mood-options">
+                            <button type="button" class="mood-btn" data-mood="happy" title="Happy">
+                                <i class="fas fa-smile"></i> Happy
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="calm" title="Calm">
+                                <i class="fas fa-peace"></i> Calm
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="anxious" title="Anxious">
+                                <i class="fas fa-flushed"></i> Anxious
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="sad" title="Sad">
+                                <i class="fas fa-sad-tear"></i> Sad
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="excited" title="Excited">
+                                <i class="fas fa-star"></i> Excited
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="tired" title="Tired">
+                                <i class="fas fa-bed"></i> Tired
+                            </button>
+                        </div>
+                        <input type="hidden" id="selectedMood" value="calm">
+                    </div>
+                    
+                    <button id="submitBtn" class="submit-btn">
+                        <span id="submitText">Save Today's Thought</span>
+                        <span id="submitLoading" class="loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Processing...
+                        </span>
+                    </button>
+                    <div id="statusMessage" class="status-message"></div>
+                </div>
+                
+                <div class="previous-thoughts" id="previousThoughts">
+                    <div class="section-header">
+                        <h3>Previous Responses</h3>
+                        <button id="refreshBtn" class="refresh-btn" title="Refresh responses">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                    <div id="webhookResponses">
+                        <div class="empty-response">
+                            <i class="fas fa-comment-alt"></i>
+                            <p>Submit your first thought to see responses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Your thoughts and mood are sent to the webhook, and only the 'output' field is shown here</p>
+            <button id="clearBtn" class="clear-btn">Clear All Responses</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
